@@ -1,5 +1,5 @@
 {
-  "name": "10496696_comp3123_labtest2",
+  "name": "101496696_comp3123_labtest2",
   "private": true,
   "version": "0.0.0",
   "type": "module",
@@ -10,8 +10,10 @@
     "preview": "vite preview"
   },
   "dependencies": {
+    "axios": "^1.7.0",
     "react": "^19.3.1",
-    "react-dom": "^19.3.1"
+    "react-dom": "^19.3.1",
+    "rxjs": "^7.8.1"
   },
   "devDependencies": {
     "@types/react": "^19.3.0",
