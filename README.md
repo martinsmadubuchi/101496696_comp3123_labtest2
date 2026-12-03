@@ -1,16 +1,91 @@
-# React + Vite
+# 🌤️ Weather Forecast App – COMP 3123 Lab Test 2
 
-This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
+**Student:** Martins Madubuchi – 101496696  
+**Course:** COMP 3123 – Full Stack Development I  
+**Live Demo:** https://101496696-comp3123-labtest2.vercel.app  
+**GitHub Repo:** https://github.com/martinsmadubuchi/101496696_comp3123_labtest2
 
-Currently, two official plugins are available:
+---
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+## 📖 Project Description
+A React weather app that shows the current weather for any city in the world.
+It loads Toronto by default, and the user can search for any other city.
+The background theme changes with the weather condition (clear, clouds, rain, snow, etc.).
 
-## React Compiler
+## ✨ Features
+- Search weather by city name
+- Weather icon from OpenWeatherMap for the current condition
+- Dynamic background theme based on the weather (Clear = orange, Clouds = grey-blue, Rain = blue, etc.)
+- Shows day, date, location, temperature, description and "feels like"
+- Weather details: humidity, wind, air pressure, max/min temp, visibility, cloudiness, sunrise, sunset, coordinates
+- Date, sunrise and sunset shown in the searched city's local time
+- Loading and error messages (e.g. "City Not Found")
+- Responsive layout with the Poppins Google Font
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+## 🌐 API Used
+**OpenWeatherMap – Current Weather Data API**  
+`https://api.openweathermap.org/data/2.5/weather?q={city}&appid={API_KEY}&units=metric`  
+Icons: `https://openweathermap.org/img/wn/{icon}@4x.png`
 
-## Expanding the Oxlint configuration
+## 🛠️ Tech Stack
+- React (Vite)
+- Axios – HTTP requests
+- RxJS – the API call is wrapped in an Observable (`from`, `map`, `catchError`)
+- CSS3 – custom styling and themes
+- Vercel – hosting
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and Oxlint's TypeScript related rules in your project.
+## ⚛️ React Concepts Used
+| Concept | Where |
+|---|---|
+| **useState** | `App.jsx` (city, weather, loading, error), `SearchBar.jsx` (input) |
+| **useEffect** | `App.jsx` – fetches weather when `city` changes; unsubscribes on cleanup |
+| **Props** | `SearchBar` gets `onSearch`; `WeatherCard` and `WeatherDetails` get `weather`; `DetailRow` gets `label` and `value` |
+| **RxJS Observable** | `services/weatherService.js` – `getWeather$()` returns an Observable |
+
+## 📁 Project Structure
+
+
+## 🚀 Setup Steps
+1. Clone the repo:
+   ```bash
+   git clone https://github.com/martinsmadubuchi/101496696_comp3123_labtest2.git
+   cd 101496696_comp3123_labtest2
+   ```
+2. Install packages:
+   ```bash
+   npm install
+   ```
+3. Create a `.env` file in the root folder:
+
+
+4. Run the app:
+   ```bash
+   npm run dev
+   ```
+5. Open http://localhost:5173
+
+## 📸 Screenshots
+
+### Default – Toronto (Clouds theme)
+![Toronto](screenshots/toronto.png)
+
+### Search – Dubai (Clear theme)
+![Dubai](screenshots/dubai.png)
+
+### Search – London
+![London](screenshots/london.png)
+
+### Error – City Not Found
+![Error](screenshots/error.png)
+
+### Postman – API Response
+![Postman](screenshots/postman.png)
+
+### Live on Vercel
+![Vercel](screenshots/vercel.png)
+
+## 📝 Notes & Assumptions
+- Temperatures use metric units (°C); wind is converted from m/s to km/h.
+- The API key is stored in a `.env` file that is not pushed to GitHub. On Vercel it is set as an environment variable.
+- New OpenWeatherMap API keys can take up to 2 hours to activate.
+- At night the API returns night icons (e.g. a moon for clear sky).
